@@ -6,16 +6,18 @@ spoken by the alarm clock itself. Deterministic, stdlib only, no network.
 
 import os
 
-# Final line: jealous grievance up front (three phone alarms), abdication in
-# the middle, punchline on the last words ("they quit too").
+# Final line (v2): malicious-compliance grievance in one scene (tape over
+# the speaker), punchline on the single last word ("mime").
 LINE = (
-    "You set three phone alarms behind my back, so this morning I let "
-    "your favorites handle it \u2014 and judging by your face, they quit too."
+    "You taped over my speaker so the neighbors wouldn't complain, so "
+    "this morning I did my whole shift in mime."
 )
 
 
 def main() -> None:
+    # Gate: exactly one sentence, 1-280 chars, no embedded newline.
     assert 1 <= len(LINE) <= 280, len(LINE)
+    assert LINE.endswith(".") and LINE.count(".") == 1, LINE
     assert "\n" not in LINE
     try:
         os.makedirs("/output", exist_ok=True)
